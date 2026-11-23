@@ -40,7 +40,13 @@ Las tareas se gestionan con **GitHub Projects**:
 - El tablero muestra el estado de cada tarea, desde que se identifica hasta que se termina.
 ## Priorización
  
-Las funcionalidades se priorizan con el método **MoSCoW** (*Must*, *Should*, *Could*, *Won't*). La priorización se hace en la Fase 1 y se revisa al inicio de cada iteración con la propietaria; los cambios quedan registrados en [features.md](features.md).
+El alcance se organiza en **tres niveles** de funcionalidad, cada uno asociado a una iteración y desglosado por rol (D-03):
+ 
+- **Básica:** Fase 3, versión v0.1.0.
+- **Intermedia:** Fase 4, versión v0.2.0.
+- **Avanzada:** Fase 5, versión v1.0.0.
+ 
+El reparto se define en la Fase 1 y se revisa al inicio de cada iteración con la propietaria; los cambios quedan registrados en [features.md](features.md). No se usa MoSCoW.
  
 ## Registros del proyecto
  

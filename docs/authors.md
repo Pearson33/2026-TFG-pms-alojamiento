@@ -6,10 +6,10 @@ Este proyecto se desarrolla como Trabajo de Fin de Grado (TFG) en la Escuela Té
  
 ## Personas
  
-| Rol | Nombre | GitHub |
+| Rol | Nombre | Correo |
 | --- | --- | --- |
-| **Autor** | Alexander Matias Pearson huaycochea | [@Pearson33](https://github.com/Pearson33) |
-| **Tutor** | Fernando Martinez Martinez | [@usuario-del-tutor](https://github.com/usuario-del-tutor) |
+| **Autor** | Alexander Matias Pearson huaycochea | a.pearson.2022@alumnos.urjc.es |
+| **Tutor** | Fernando Martinez Martinez | fernando.martinezm@urjc.es |
  
 ## Contexto académico
  

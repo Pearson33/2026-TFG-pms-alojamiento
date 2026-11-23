@@ -48,8 +48,28 @@ versión, cómo se utilizó, cómo se validó el resultado y qué contexto se le
   - Para comparar la documentación de TFG de referencia, a partir de la cual definí
     una estructura propia adaptada al proyecto.
 - **Cómo se validó el resultado:** revisión propia de las propuestas, quedándome solo
-  con lo que se ajustaba al proyecto, y contraste con los TFG de referencia;
-  pendiente de validar con el tutor.
+  con lo que se ajustaba al proyecto, y contraste con los TFG de referencia
 - **Complementos a la herramienta:** búsqueda web.
 - **Ficheros de contexto:** planificación inicial y memorias de TFG de referencia.
+- **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
+
+### [Registro 2] - Investigación de la sincronización con canales y elección de Channex
+
+- **Fecha:** desde 13/11/2026 hasta 20/11/2026
+- **Fase:** 1: Definición y análisis
+- **Objetivo:** decidir cómo sincronizar la disponibilidad y las reservas del PMS con
+  los portales de reserva (Booking, etc.).
+- **Herramienta:** Claude
+- **Versión concreta:** Claude Opus 5.5
+- **Configuración de la herramienta:** modo chat dentro de un proyecto de claude.ai
+- **Cómo ha sido usada:**
+  - Para comparar las alternativas de sincronización: calendarios iCal, API de Booking
+    y un *channel manager*.
+  - Para entender el funcionamiento de Channex y preparar una prueba manual en su
+    entorno de pruebas (sandbox).
+  - Para actualizar la planificación con la decisión tomada (D-05).
+- **Cómo se validó el resultado:** contraste con la documentación oficial de Channex y
+  de Booking, y prueba manual propia en el sandbox de Channex.
+- **Complementos a la herramienta:** búsqueda web.
+- **Ficheros de contexto:** planificación del proyecto.
 - **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.

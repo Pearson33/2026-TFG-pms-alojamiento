@@ -1,0 +1,146 @@
+# Registro de decisiones del TFG
+
+Recoge las decisiones que impactan directamente en el proyecto, con su justificación.
+
+**Última actualización:** 20/11/2026
+
+## Cómo se usa este documento (leer antes de añadir nada)
+
+### Qué es una decisión
+
+Solo se apuntan decisiones que **impactan directamente en el proyecto**: en cómo se desarrolla o en qué se construye. Por ejemplo: metodología, organización del trabajo, alcance, tecnologías, arquitectura, estrategias técnicas (concurrencia, sincronización con canales), uso de datos reales o ficticios, despliegue.
+
+### Qué NO se apunta
+
+- Convenciones y formatos: idioma, nombres, formato de issues o de documentos, estructura de carpetas.
+- Tareas o cosas por hacer (van al tablero de GitHub).
+- Información investigada sin elección.
+- Recomendaciones de Claude que el autor no ha adoptado. Solo se apunta lo que el autor confirma que ha decidido.
+- Ideas sin decidir: van en "Decisiones pendientes".
+
+No se mencionan otros TFG como referencia.
+
+### Cómo se actualiza
+
+- Cada decisión tiene un ID correlativo (D-01, D-02…).
+- Si una decisión cambia, se marca como **Sustituida por D-XX** y se crea una nueva explicando qué cambió y por qué.
+- Estados: **Propuesta** (pendiente de confirmar), **Aceptada**, **Sustituida**.
+- Al crear o cambiar una decisión, se actualiza el índice y la fecha de "Última actualización".
+- Cada entrada debe ser breve.
+
+### Plantilla
+
+```
+### D-XX — Título corto
+
+- **Fecha:** dd/mm/aaaa
+- **Estado:** Propuesta | Aceptada | Sustituida por D-XX
+
+**Contexto:** qué obliga a decidir.
+
+**Opciones consideradas:** alternativas, con su ventaja o inconveniente principal.
+
+**Decisión:** qué se elige.
+
+**Motivos:** por qué.
+```
+
+## Índice
+
+| ID | Decisión | Estado | Fecha |
+| --- | --- | --- | --- |
+| D-01 | Metodología iterativa e incremental con Kanban | Aceptada | 04/11/2026 |
+| D-02 | Organización del trabajo con GitHub Projects | Aceptada | 06/11/2026 |
+| D-03 | Alcance organizado en niveles por iteración | Aceptada | 11/11/2026 |
+| D-04 | Datos de prueba en lugar de datos reales durante el TFG | Propuesta | 13/11/2026 |
+| D-05 | Sincronización con canales mediante un channel manager (Channex) en lugar de iCal | Aceptada | 20/11/2026 |
+
+## Decisiones
+
+### D-01 — Metodología iterativa e incremental con Kanban
+
+- **Fecha:** 04/11/2026
+- **Estado:** Aceptada
+
+**Contexto:** proyecto individual, con una usuaria real (la propietaria del alojamiento) cuyos requisitos pueden cambiar, y con una fecha de entrega fija.
+
+**Opciones consideradas:**
+- Cascada: sencilla de planificar, pero la propietaria no vería nada hasta el final y los cambios serían costosos.
+- Scrum: pensado para equipos, con roles y reuniones que no tienen sentido para una sola persona.
+- Iterativa e incremental con Kanban: versiones parciales que se pueden validar y tareas gestionadas por flujo, sin sprints fijos.
+
+**Decisión:** 7 fases; las fases 3, 4 y 5 son iteraciones que terminan cada una en una versión (v0.1.0, v0.2.0 y v1.0.0). Las tareas se gestionan con un tablero Kanban.
+
+**Motivos:** permite validar cada versión con la propietaria y ajustar el alcance al inicio de la siguiente iteración. Kanban se adapta al trabajo individual sin la sobrecarga de Scrum.
+
+### D-02 — Organización del trabajo con GitHub Projects
+
+- **Fecha:** 06/11/2026
+- **Estado:** Aceptada
+
+**Contexto:** hay que reflejar en una herramienta las fases y las iteraciones del proyecto y seguir el avance de las tareas.
+
+**Opciones consideradas:**
+- Campo "Iteration" de GitHub Projects: pensado para sprints de duración fija; no encaja con Kanban ni con fases de distinta duración.
+- Un milestone por fase: agrupa las tareas de cada fase y muestra su avance.
+
+**Decisión:** GitHub Projects con tablero Kanban, un milestone por fase (los de las fases 3, 4 y 5 son las iteraciones), un issue por tarea y etiquetas por tipo de trabajo.
+
+**Motivos:** está integrado con el repositorio, es coherente con la metodología y permite ver el avance de cada fase.
+
+### D-03 — Alcance organizado en niveles por iteración
+
+- **Fecha:** 11/11/2026
+- **Estado:** Aceptada
+
+**Contexto:** hay que definir cómo se reparte el alcance de la aplicación entre las iteraciones y cómo se prioriza.
+
+**Opciones consideradas:**
+- Priorización MoSCoW de cada funcionalidad: más detallada, pero más pesada de mantener.
+- Funcionalidades agrupadas en tres niveles, cada uno asociado a una iteración.
+
+**Decisión:** las funcionalidades se agrupan en básica (Fase 3, v0.1.0), intermedia (Fase 4, v0.2.0) y avanzada (Fase 5, v1.0.0), por rol. El reparto se revisa con la propietaria al inicio de cada iteración y los cambios se anotan en el historial de `features.md`.
+
+**Motivos:** es más sencillo y deja claro qué entrega cada versión. La prioridad la marca el nivel: lo imprescindible va en la básica y lo descartado queda fuera de alcance.
+
+### D-04 — Datos de prueba en lugar de datos reales durante el TFG
+
+- **Fecha:** 13/11/2026
+- **Estado:** Propuesta (acordada con el tutor en la reunión del 13/11; pendiente de lo que indique sobre el comité de ética)
+
+**Contexto:** la sincronización con canales (Booking.com, etc.) y el motor de reservas manejan reservas y datos de huéspedes. Usar los datos reales del alojamiento obligaría a anonimizarlos antes de mostrarlos o guardarlos y podría requerir pasar por el comité de ética.
+
+**Opciones consideradas:**
+- Datos reales extraídos del canal + sistema de anonimización: más realista, pero añade un desarrollo extra y trámites de ética.
+- Datos de prueba (fuente de pruebas para la sincronización y datos generados para huéspedes y reservas directas): no se tratan datos personales reales; a cambio, la validación es menos realista.
+
+**Decisión:** durante el TFG se trabaja solo con datos de prueba. La puesta en marcha real con el alojamiento queda fuera del TFG y consiste en sustituir la fuente de pruebas por la del alojamiento.
+
+**Motivos:** elimina el tratamiento de datos personales reales y el sistema de anonimización, sin impedir demostrar que la sincronización funciona.
+
+### D-05 — Sincronización con canales mediante un channel manager (Channex) en lugar de iCal
+
+- **Fecha:** 20/11/2026
+- **Estado:** Aceptada (pendiente de comentarla con el tutor)
+
+**Contexto:** el alojamiento vende las mismas habitaciones en su web y en portales como Booking.com. Si un portal tarda en enterarse de una reserva hecha en otro sitio, puede venderse la misma noche dos veces (overbooking entre canales).
+
+**Opciones consideradas:**
+- iCal (.ics): gratuito y estándar, pero Booking lee el calendario cuando quiere (cada pocas horas), no hay confirmación de recepción, el calendario no lleva datos de la reserva y hay indicios de que Booking ya no importa calendarios de webs externas.
+- API directa de Booking.com: casi en tiempo real, pero solo accesible para empresas certificadas como Connectivity Partner.
+- Channel manager por API (Channex): el PMS solo habla con Channex y Channex, como Connectivity Partner certificado, habla con Booking y otros portales. Actualizaciones casi en tiempo real y reservas con cola y confirmación. Entorno de pruebas gratuito con hoteles de prueba de Booking; producción de pago (desde 130 $/mes) y con certificación.
+- Solo un canal simulado propio: control total, pero no demuestra nada sobre un portal real.
+
+**Decisión:** la sincronización con canales se hace con Channex por API, a través de un adaptador de canales en el PMS. Durante el TFG se usa el entorno de pruebas de Channex; el paso a producción (certificación, contratación y autorización del alojamiento en Booking) queda fuera del alcance y se documenta. Se descarta iCal.
+
+**Motivos:** reduce la ventana de riesgo de horas a segundos y sigue el mismo modelo que usan los alojamientos reales. El entorno de pruebas es gratuito y encaja con D-04 (datos de prueba). Con el adaptador, pasar a producción o cambiar de canal solo exige cambiar la configuración. Cómo se prueba (hotel de prueba de Booking, portal simulado propio o ambos) queda como decisión pendiente.
+
+## Decisiones pendientes
+
+| Tema | Opciones | Cuándo se decide |
+| --- | --- | --- |
+| Fuente de pruebas de la sincronización con Channex | Hotel de prueba de Booking (sistema real, por turnos de unas horas) / portal simulado propio mediante la Open Channel API de Channex (siempre disponible, sin Booking) / ambos. Ver `claude/preguntas-pendientes.md` y `claude/channex.md` | Fase 1, semana 3 (investigación técnica), tras comentarlo con el tutor |
+| Pago online en el motor de reservas | Sí (pasarela en modo pruebas) / No (pago en el alojamiento) | Fase 1, tras la entrevista |
+| Stack tecnológico | Por estudiar | Fase 1, semana 3 |
+| Estrategia anti-overbooking | Bloqueo pesimista / bloqueo optimista / restricción en la base de datos | Fase 1, semana 3 |
+| Despliegue en producción | Sí / No | Al cerrar la Fase 4 |
