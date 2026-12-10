@@ -2,7 +2,7 @@
 
 Recoge las decisiones que impactan directamente en el proyecto, con su justificación.
 
-**Última actualización:** 20/11/2026
+**Última actualización:** 10/12/2026
 
 ## Cómo se usa este documento (leer antes de añadir nada)
 
@@ -106,9 +106,9 @@ No se mencionan otros TFG como referencia.
 ### D-04 — Datos de prueba en lugar de datos reales durante el TFG
 
 - **Fecha:** 13/11/2026
-- **Estado:** Propuesta (acordada con el tutor en la reunión del 13/11; pendiente de lo que indique sobre el comité de ética)
+- **Estado:** Aceptada (acordada con el tutor el 13/11/2026; el 10/12/2026 el Comité de Ética resolvió que el TFG no tiene que pasar por el comité ni necesita consentimiento informado)
 
-**Contexto:** la sincronización con canales (Booking.com, etc.) y el motor de reservas manejan reservas y datos de huéspedes. Usar los datos reales del alojamiento obligaría a anonimizarlos antes de mostrarlos o guardarlos y podría requerir pasar por el comité de ética.
+**Contexto:** la sincronización con canales (Booking.com, etc.) y el motor de reservas manejan reservas y datos de huéspedes. Usar los datos reales del alojamiento obligaría a anonimizarlos antes de mostrarlos o guardarlos. En un principio se pensó que también podría requerir pasar por el Comité de Ética; el comité resolvió después que no hace falta (ver "Resolución del Comité de Ética" más abajo).
 
 **Opciones consideradas:**
 - Datos reales extraídos del canal + sistema de anonimización: más realista, pero añade un desarrollo extra y trámites de ética.
@@ -117,6 +117,8 @@ No se mencionan otros TFG como referencia.
 **Decisión:** durante el TFG se trabaja solo con datos de prueba. La puesta en marcha real con el alojamiento queda fuera del TFG y consiste en sustituir la fuente de pruebas por la del alojamiento.
 
 **Motivos:** elimina el tratamiento de datos personales reales y el sistema de anonimización, sin impedir demostrar que la sincronización funciona.
+
+**Resolución del Comité de Ética (10/12/2026):** el tutor comunicó, tras reunirse con el Comité de Ética, que el TFG no tiene que pasar por el comité y que no hay que recoger consentimiento informado (tampoco para la entrevista con la propietaria). La decisión de trabajar con datos de prueba se mantiene por los motivos anteriores, que no dependían solo del trámite de ética.
 
 ### D-05 — Sincronización con canales mediante un channel manager (Channex) en lugar de iCal
 

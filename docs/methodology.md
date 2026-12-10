@@ -9,7 +9,7 @@ El proyecto sigue una metodología **iterativa e incremental**, con la gestión 
 - **Iterativa:** el desarrollo se organiza en ciclos que terminan con una versión de la aplicación que funciona y se puede validar.
 - **Incremental:** cada versión añade funcionalidad sobre la anterior.
 - **Kanban:** las tareas avanzan por un flujo continuo de estados, sin sprints de duración fija.
-Se elige este modelo porque el proyecto cuenta con una usuaria real, la propietaria del alojamiento, que puede probar cada versión y ayudar a afinar los requisitos. La justificación completa está en [decisions.md](decisions.md) (D-01).
+Se elige este modelo porque el proyecto cuenta con una usuaria real, la propietaria del alojamiento, que puede probar cada versión y ayudar a afinar los requisitos. La justificación completa está en [decisions.md](decisiones.md) (D-01).
  
 ## Fases
  
@@ -48,11 +48,17 @@ El alcance se organiza en **tres niveles** de funcionalidad, cada uno asociado a
  
 El reparto se define en la Fase 1 y se revisa al inicio de cada iteración con la propietaria; los cambios quedan registrados en [features.md](features.md). No se usa MoSCoW.
  
+## Aspectos éticos y protección de datos
+
+El tutor consultó el proyecto con el Comité de Ética de la universidad. El 10/12/2026 comunicó su resolución: el TFG **no tiene que pasar por el Comité de Ética** y **no necesita consentimiento informado**, tampoco para la entrevista con la propietaria del alojamiento.
+
+Aun así, durante el TFG se trabaja solo con datos de prueba y no se tratan datos personales reales de huéspedes ([decisiones.md](decisiones.md), D-04). En la entrevista se pide permiso a la propietaria para grabar o tomar notas y se le explica que solo se usarán para el TFG.
+
 ## Registros del proyecto
  
 Durante todo el proyecto se mantienen dos registros:
  
-- [decisions.md](decisions.md): las decisiones importantes, con sus alternativas y su justificación.
+- [decisions.md](decisiones.md): las decisiones importantes, con sus alternativas y su justificación.
 - [AI_USAGE.md](AI_USAGE.md): el uso de herramientas de inteligencia artificial.
 ---
  

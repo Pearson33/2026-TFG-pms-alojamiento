@@ -15,5 +15,5 @@ La aplicación permitirá gestionar las habitaciones y las reservas desde un ún
 - [Seguimiento](docs/tracking.md): tablero de tareas y estado de las fases.
 - [Autoría](docs/authors.md): autor y tutor.
 - [Guía de desarrollo](docs/dev-guide.md): cómo arrancar y probar el proyecto (desde la Fase 2).
-- [Registro de decisiones](docs/decisions.md): decisiones del proyecto y su justificación.
+- [Registro de decisiones](docs/decisiones.md): decisiones del proyecto y su justificación.
 - [Uso de IA](docs/AI_USAGE.md): registro del uso de inteligencia artificial.
