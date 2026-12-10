@@ -73,3 +73,39 @@ versión, cómo se utilizó, cómo se validó el resultado y qué contexto se le
 - **Complementos a la herramienta:** búsqueda web.
 - **Ficheros de contexto:** planificación del proyecto.
 - **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
+
+### [Registro 3] - Estado del arte de la memoria
+
+- **Fecha:** desde 03/12/2026 hasta 10/12/2026
+- **Fase:** 1: Definición y análisis
+- **Objetivo:** apoyo en la búsqueda de fuentes y en la redacción del estado del arte.
+- **Herramienta:** Claude
+- **Versión concreta:** Claude Opus 5.5
+- **Configuración de la herramienta:** modo chat dentro de un proyecto de claude.ai
+- **Cómo ha sido usada:** como apoyo para buscar fuentes y preparar borradores del
+  estado del arte, que orienté y revisé en varias versiones hasta fijar el enfoque y la
+  estructura, de lo general al problema concreto del alojamiento.
+- **Cómo se validó el resultado:** revisión propia de cada versión, consulta de las
+  fuentes originales y estructura acordada con el tutor.
+- **Complementos a la herramienta:** búsqueda web.
+- **Ficheros de contexto:** planificación del proyecto y TFG de referencia, usados solo
+  como modelo de estructura.
+- **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
+
+### [Registro 4] - Guion de la entrevista con el alojamiento
+
+- **Fecha:** 10/12/2026
+- **Fase:** 1: Definición y análisis
+- **Objetivo:** apoyo en la formulación de las preguntas de la entrevista con la
+  propietaria.
+- **Herramienta:** Claude
+- **Versión concreta:** Claude Opus 5.5
+- **Configuración de la herramienta:** modo chat dentro de un proyecto de claude.ai
+- **Cómo ha sido usada:** como apoyo para formular un borrador de preguntas a partir de
+  la planificación y del estado del arte, que después seleccioné y adapté al
+  alojamiento.
+- **Cómo se validó el resultado:** revisión y selección propia de las preguntas.
+- **Complementos a la herramienta:** ninguno.
+- **Ficheros de contexto:** planificación del proyecto y estado del arte, sin datos
+  personales.
+- **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
