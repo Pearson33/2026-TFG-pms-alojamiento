@@ -1,6 +1,6 @@
 # Planificación del TFG — PMS Cayesh Guest House
 
-Versión de referencia del proyecto. Última actualización: 23/11/2026 (Fase 1 reorganizada: la semana 1 se dedica a entender el problema y la sincronización con canales; la entrevista pasa a la semana 2).
+Versión de referencia del proyecto. Última actualización: 10/12/2026 (el Comité de Ética resolvió que el TFG no tiene que pasar por el comité ni necesita consentimiento informado; ver `decisiones.md`, D-04). Anterior: 23/11/2026 (Fase 1 reorganizada: la semana 1 se dedica a entender el problema y la sincronización con canales; la entrevista pasa a la semana 2).
 
 El proyecto se organiza en 7 fases: definición y análisis, configuración técnica, tres versiones de la aplicación (v0.1, v0.2 y v1.0), memoria y defensa. Las duraciones son estimaciones en semanas y se ajustarán cuando se conozca la fecha de entrega. La memoria se escribe en paralelo desde el principio.
 
@@ -159,7 +159,7 @@ En todas las fases: cada tarea se crea como issue en GitHub Projects, cada uso d
 
 **Semana 2 — Qué se construye**
 
-- Preparar las preguntas de la entrevista a partir de lo aprendido en la semana 1, hacerla a la propietaria y pasar las notas a limpio.
+- Preparar las preguntas de la entrevista a partir de lo aprendido en la semana 1, hacerla a la propietaria y pasar las notas a limpio. No hace falta consentimiento informado ni pasar por el Comité de Ética (resolución del 10/12/2026); basta con pedirle permiso para grabar o tomar notas.
 - Terminar el estado del arte y la justificación de una solución propia.
 - Objetivos funcionales y técnicos.
 - Funcionalidades por rol, repartidas en los tres niveles: básica, intermedia y avanzada (Fases 3, 4 y 5; D-03). Decidir si hay pago online.
