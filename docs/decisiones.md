@@ -2,7 +2,7 @@
 
 Recoge las decisiones que impactan directamente en el proyecto, con su justificación.
 
-**Última actualización:** 10/12/2026
+**Última actualización:** 11/12/2026
 
 ## Cómo se usa este documento (leer antes de añadir nada)
 
@@ -54,6 +54,9 @@ No se mencionan otros TFG como referencia.
 | D-03 | Alcance organizado en niveles por iteración | Aceptada | 11/11/2026 |
 | D-04 | Datos de prueba en lugar de datos reales durante el TFG | Propuesta | 13/11/2026 |
 | D-05 | Sincronización con canales mediante un channel manager (Channex) en lugar de iCal | Aceptada | 20/11/2026 |
+| D-06 | Stack tecnológico: Spring Boot, React y PostgreSQL | Aceptada | 11/12/2026 |
+| D-07 | Recepción de reservas de Channex mediante el feed con una tarea programada | Aceptada | 11/12/2026 |
+| D-08 | Autenticación con sesión y cookie | Aceptada | 11/12/2026 |
 
 ## Decisiones
 
@@ -137,12 +140,58 @@ No se mencionan otros TFG como referencia.
 
 **Motivos:** reduce la ventana de riesgo de horas a segundos y sigue el mismo modelo que usan los alojamientos reales. El entorno de pruebas es gratuito y encaja con D-04 (datos de prueba). Con el adaptador, pasar a producción o cambiar de canal solo exige cambiar la configuración. Cómo se prueba (hotel de prueba de Booking, portal simulado propio o ambos) queda como decisión pendiente.
 
+### D-06 — Stack tecnológico: Spring Boot, React y PostgreSQL
+
+- **Fecha:** 11/12/2026
+- **Estado:** Aceptada
+
+**Contexto:** hay que elegir las tecnologías antes de la Fase 2. La aplicación necesita transacciones y control de concurrencia (anti-overbooking), seguridad por roles, tareas programadas (sincronización con Channex) y una interfaz para el administrador y para los huéspedes.
+
+**Opciones consideradas:**
+- Backend: Spring Boot (Java), NestJS (Node, TypeScript en todo el proyecto) o Django (Python). Spring Boot ofrece transacciones, bloqueos, seguridad y tareas programadas maduras y es lo más trabajado en la carrera.
+- Frontend: React con TypeScript (aplicación separada de la API) o Thymeleaf (páginas generadas en el servidor, más simple pero menos interactivo y más acoplado al backend).
+- Base de datos: PostgreSQL o MySQL. PostgreSQL permite una restricción `EXCLUDE` sobre rangos de fechas que impide reservas solapadas en la propia base de datos.
+
+**Decisión:** Spring Boot 4.1 con Java 25, React con TypeScript y Vite, y PostgreSQL con migraciones Flyway. Pruebas con JUnit, Mockito, Testcontainers, WireMock y Vitest; Docker Compose y GitHub Actions. El detalle está en `stack.md`.
+
+**Motivos:** cubre bien la parte crítica del proyecto (concurrencia y transacciones), separa frontend y API y permite reforzar el anti-overbooking en la base de datos, sea cual sea la estrategia que se elija.
+
+### D-07 — Recepción de reservas de Channex mediante el feed con una tarea programada
+
+- **Fecha:** 11/12/2026
+- **Estado:** Aceptada
+
+**Contexto:** las reservas de los portales llegan a Channex y el PMS tiene que recogerlas. Durante el TFG el PMS se ejecuta en local contra el sandbox de Channex.
+
+**Opciones consideradas:**
+- Feed: una tarea programada pregunta cada pocos segundos por las reservas no confirmadas y las confirma. Funciona en local sin nada extra.
+- Webhook: Channex avisa al instante, pero necesita una URL pública; en local obliga a usar un túnel (ngrok o similar).
+- Ambos: webhook como aviso y feed como respaldo.
+
+**Decisión:** se usa el feed con una tarea programada y confirmación (`ack`). Si en la Fase 4 se decide desplegar con dominio, se valorará añadir el webhook como aviso que dispara la lectura del feed.
+
+**Motivos:** es sencillo de probar con el sandbox y no se pierden reservas, porque Channex las guarda hasta que el PMS las confirma.
+
+### D-08 — Autenticación con sesión y cookie
+
+- **Fecha:** 11/12/2026
+- **Estado:** Aceptada
+
+**Contexto:** el administrador (y los roles que salgan del análisis) tienen que iniciar sesión en la aplicación.
+
+**Opciones consideradas:**
+- Sesión en el servidor con cookie `HttpOnly`: incluida en Spring Security, con protección CSRF y cierre de sesión inmediato.
+- JWT: habitual en APIs con varios clientes (por ejemplo, apps móviles), pero un token sigue siendo válido hasta que caduca salvo que se añadan listas negras o tokens de refresco.
+
+**Decisión:** sesión en el servidor con cookie `HttpOnly`, gestionada por Spring Security.
+
+**Motivos:** es una única aplicación web que habla con su propio backend. La cookie no es accesible desde JavaScript (protege frente a XSS) y permite revocar sesiones al momento sin código extra. Si en el futuro hubiera otros clientes, se podría añadir JWT.
+
 ## Decisiones pendientes
 
 | Tema | Opciones | Cuándo se decide |
 | --- | --- | --- |
 | Fuente de pruebas de la sincronización con Channex | Hotel de prueba de Booking (sistema real, por turnos de unas horas) / portal simulado propio mediante la Open Channel API de Channex (siempre disponible, sin Booking) / ambos. Ver `claude/preguntas-pendientes.md` y `claude/channex.md` | Fase 1, semana 3 (investigación técnica), tras comentarlo con el tutor |
 | Pago online en el motor de reservas | Sí (pasarela en modo pruebas) / No (pago en el alojamiento) | Fase 1, tras la entrevista |
-| Stack tecnológico | Por estudiar | Fase 1, semana 3 |
 | Estrategia anti-overbooking | Bloqueo pesimista / bloqueo optimista / restricción en la base de datos | Fase 1, semana 3 |
 | Despliegue en producción | Sí / No | Al cerrar la Fase 4 |

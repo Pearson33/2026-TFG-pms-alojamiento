@@ -109,3 +109,21 @@ versión, cómo se utilizó, cómo se validó el resultado y qué contexto se le
 - **Ficheros de contexto:** planificación del proyecto y estado del arte, sin datos
   personales.
 - **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
+
+### [Registro 5] - Elección del stack tecnológico
+
+- **Fecha:** 11/12/2026
+- **Fase:** 1: Definición y análisis
+- **Objetivo:** apoyo para comparar y elegir las tecnologías del PMS.
+- **Herramienta:** Claude
+- **Versión concreta:** Claude Opus 5.5
+- **Configuración de la herramienta:** modo agente dentro de un proyecto de claude.ai, con
+  acceso a la carpeta local del repositorio
+- **Cómo ha sido usada:** le pedí una propuesta de stack con alternativas a partir de la
+  documentación del proyecto. Elegí Spring Boot, React y PostgreSQL, pedí que me explicara
+  feed frente a webhook y JWT frente a sesión, y decidí feed y sesión con cookie (D-06 a D-08).
+- **Cómo se validó el resultado:** revisión propia de cada alternativa y contraste con la
+  documentación oficial de Spring Boot y de Channex.
+- **Complementos a la herramienta:** búsqueda web.
+- **Ficheros de contexto:** documentación de `docs/`, planificación y notas de Channex.
+- **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.

@@ -9,7 +9,7 @@ Este documento describirá cómo se organiza la aplicación antes de programarla
 - **Elementos exigidos por la guía docente:**
   - Imágenes: fotos de las habitaciones.
   - Gráficos: panel de ocupación e ingresos.
-  - Tecnología complementaria: sincronización de calendarios (iCal), correos y tareas programadas.
+  - Tecnología complementaria: integración por API con el channel manager Channex, correos y tareas programadas.
   - Algoritmo o consulta avanzada: cálculo de disponibilidad y control de reservas solapadas.
 
 

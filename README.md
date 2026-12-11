@@ -12,6 +12,7 @@ La aplicación permitirá gestionar las habitaciones y las reservas desde un ún
 - [Metodología](docs/methodology.md): cómo se organiza el trabajo, sus fases y prácticas.
 - [Funcionalidades](docs/features.md): qué hace la aplicación en cada versión y para cada rol.
 - [Análisis](docs/analysis.md): pantallas, entidades, permisos y arquitectura.
+- [Stack tecnológico](docs/stack.md): tecnologías elegidas y por qué.
 - [Seguimiento](docs/tracking.md): tablero de tareas y estado de las fases.
 - [Autoría](docs/authors.md): autor y tutor.
 - [Guía de desarrollo](docs/dev-guide.md): cómo arrancar y probar el proyecto (desde la Fase 2).
