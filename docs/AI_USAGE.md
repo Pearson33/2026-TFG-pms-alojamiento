@@ -127,3 +127,39 @@ versión, cómo se utilizó, cómo se validó el resultado y qué contexto se le
 - **Complementos a la herramienta:** búsqueda web.
 - **Ficheros de contexto:** documentación de `docs/`, planificación y notas de Channex.
 - **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
+
+### [Registro 6] - Transcripción de la entrevista y extracción de requisitos
+
+- **Fecha:** 12/12/2026
+- **Fase:** 1: Definición y análisis
+- **Objetivo:** apoyo para transcribir la entrevista con la propietaria y ordenar sus respuestas en requisitos.
+- **Herramienta:** Claude
+- **Versión concreta:** Claude Opus 5.5
+- **Configuración de la herramienta:** modo agente dentro de un proyecto de claude.ai, con
+  acceso a la carpeta local del repositorio
+- **Cómo ha sido usada:** hice la entrevista y le di la grabación. La IA la transcribió con
+  Whisper, separó quién hablaba, asignó las respuestas al guion.
+- **Cómo se validó el resultado:** revisión propia contrastando con lo que se dijo en la
+  entrevista; las respuestas dudosas quedan para confirmarlas con la propietaria.
+- **Complementos a la herramienta:** transcripción local con Whisper y separación de
+  hablantes con pyannote (modelos de sherpa-onnx).
+- **Ficheros de contexto:** grabación de la entrevista, guion, estado del arte y `docs/`. La
+  transcripción y las cifras del negocio no se suben al repositorio.
+- **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.
+
+### [Registro 7] - Revisión del alcance y del formato de objetivos y funcionalidades
+
+- **Fecha:** 12/12/2026
+- **Fase:** 1: Definición y análisis
+- **Objetivo:** apoyo para reescribir los objetivos y las funcionalidades con un formato más breve.
+- **Herramienta:** Claude
+- **Versión concreta:** Claude Opus 5.5
+- **Configuración de la herramienta:** modo agente dentro de un proyecto de claude.ai, con
+  acceso a la carpeta local del repositorio
+- **Cómo ha sido usada:** elegí un formato de referencia, añadí al alcance las cuentas de
+  huésped con registro y fijé WhatsApp y Booking como canales principales y el riesgo de
+  overbooking como uno de los obejtivos. 
+- **Cómo se validó el resultado:** revisión propia antes de subir los cambios.
+- **Complementos a la herramienta:** ninguno.
+- **Ficheros de contexto:** `docs/`, extracción de requisitos de la entrevista y estado del arte.
+- **Herramientas basadas en ficheros (Spec Driven Development):** No aplica.

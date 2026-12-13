@@ -2,7 +2,7 @@
 
 Recoge las decisiones que impactan directamente en el proyecto, con su justificación.
 
-**Última actualización:** 11/12/2026
+**Última actualización:** 12/12/2026
 
 ## Cómo se usa este documento (leer antes de añadir nada)
 
@@ -57,6 +57,7 @@ No se mencionan otros TFG como referencia.
 | D-06 | Stack tecnológico: Spring Boot, React y PostgreSQL | Aceptada | 11/12/2026 |
 | D-07 | Recepción de reservas de Channex mediante el feed con una tarea programada | Aceptada | 11/12/2026 |
 | D-08 | Autenticación con sesión y cookie | Aceptada | 11/12/2026 |
+| D-09 | Sin pago online en el motor de reservas: se registran los pagos en el PMS | Aceptada | 12/12/2026 |
 
 ## Decisiones
 
@@ -187,11 +188,25 @@ No se mencionan otros TFG como referencia.
 
 **Motivos:** es una única aplicación web que habla con su propio backend. La cookie no es accesible desde JavaScript (protege frente a XSS) y permite revocar sesiones al momento sin código extra. Si en el futuro hubiera otros clientes, se podría añadir JWT.
 
+### D-09 — Sin pago online en el motor de reservas: se registran los pagos en el PMS
+
+- **Fecha:** 12/12/2026
+- **Estado:** Aceptada
+
+**Contexto:** había que decidir tras la entrevista si el motor de reservas cobra online. La propietaria preferiría que los clientes pagaran en la web, siempre que no les cueste más; hoy no acepta tarjeta por la comisión del banco y cobra en efectivo, Yape/Plin o transferencia, con una señal en las reservas directas de temporada alta.
+
+**Opciones consideradas:**
+- Pasarela de pago en modo pruebas: cubre lo que querría la propietaria, pero añade trabajo, las pasarelas cobran comisión y hay que encontrar una que funcione en Perú.
+- Registrar en el PMS la señal, el resto y el método de pago, sin cobrar online.
+
+**Decisión:** el motor de reservas no cobra online. El PMS registra los pagos (señal, resto y método) y muestra lo pendiente de cobro. El pago online queda como trabajo futuro.
+
+**Motivos:** se ajusta a cómo cobra hoy el alojamiento, evita la comisión que la propietaria rechaza y mantiene el alcance asumible junto con la integración con Channex.
+
 ## Decisiones pendientes
 
 | Tema | Opciones | Cuándo se decide |
 | --- | --- | --- |
 | Fuente de pruebas de la sincronización con Channex | Hotel de prueba de Booking (sistema real, por turnos de unas horas) / portal simulado propio mediante la Open Channel API de Channex (siempre disponible, sin Booking) / ambos. Ver `claude/preguntas-pendientes.md` y `claude/channex.md` | Fase 1, semana 3 (investigación técnica), tras comentarlo con el tutor |
-| Pago online en el motor de reservas | Sí (pasarela en modo pruebas) / No (pago en el alojamiento) | Fase 1, tras la entrevista |
 | Estrategia anti-overbooking | Bloqueo pesimista / bloqueo optimista / restricción en la base de datos | Fase 1, semana 3 |
 | Despliegue en producción | Sí / No | Al cerrar la Fase 4 |
